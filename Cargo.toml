@@ -1,0 +1,27 @@
+[package]
+name = "wamic"
+version = "0.2.0"
+edition = "2021"
+description = "Use your phone as a low-latency microphone on Windows"
+
+[dependencies]
+cpal = "0.15"
+ringbuf = "0.4"
+winit = { version = "0.30", default-features = false, features = ["rwh_06"] }
+softbuffer = { version = "0.4", default-features = false }
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd", "png-format"] }
+ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
+tray-icon = { version = "0.21", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+clipboard-win = "5"
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
